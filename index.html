@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Blind Stick | Live Location</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#edf3ff;
+}
+
+header{
+background:#0057b8;
+color:white;
+padding:20px;
+text-align:center;
+font-size:30px;
+font-weight:bold;
+box-shadow:0 3px 10px rgba(0,0,0,.3);
+}
+
+.container{
+width:90%;
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+padding:20px;
+margin-top:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+h2{
+color:#0057b8;
+margin-bottom:15px;
+}
+
+.info{
+font-size:18px;
+line-height:35px;
+}
+
+.location{
+font-size:22px;
+color:#008000;
+font-weight:bold;
+margin-top:15px;
+}
+
+button{
+background:#0057b8;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:10px;
+cursor:pointer;
+font-size:18px;
+margin-top:20px;
+}
+
+button:hover{
+background:#003f88;
+}
+
+iframe{
+width:100%;
+height:450px;
+border:none;
+border-radius:12px;
+margin-top:20px;
+}
+
+.footer{
+margin-top:40px;
+padding:20px;
+text-align:center;
+background:#0057b8;
+color:white;
+}
+
+.status{
+color:red;
+font-weight:bold;
+font-size:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table th{
+background:#0057b8;
+color:white;
+padding:12px;
+}
+
+table td{
+padding:12px;
+border:1px solid #ddd;
+}
+
+@media(max-width:700px){
+
+header{
+font-size:22px;
+}
+
+.location{
+font-size:18px;
+}
+
+button{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+SMART BLIND STICK PROJECT
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Project Information</h2>
+
+<div class="info">
+
+<b>Project Name :</b> Smart Blind Stick using ESP32<br>
+
+<b>Technology :</b> IoT + GPS + Ultrasonic + Buzzer + WiFi<br>
+
+<b>Controller :</b> ESP32<br>
+
+<b>Purpose :</b> Assist visually impaired people by detecting obstacles and sharing their live location.<br>
+
+<b>Features :</b>
+
+<ul style="margin-left:30px;margin-top:10px;">
+<li>Live GPS Tracking</li>
+<li>Obstacle Detection</li>
+<li>Emergency Location Sharing</li>
+<li>Buzzer Alert</li>
+<li>WiFi Dashboard</li>
+<li>Google Maps Integration</li>
+</ul>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Live GPS Location</h2>
+
+<div class="location">
+
+Latitude :
+<span id="lat">--</span>
+
+</div>
+
+<div class="location">
+
+Longitude :
+<span id="lon">--</span>
+
+</div>
+
+<div class="location">
+
+Google Maps :
+
+<a id="mapLink" href="#" target="_blank">
+
+Open Live Location
+
+</a>
+
+</div>
+
+<button onclick="getLocation()">
+
+Get Live Location
+
+</button>
+
+<p class="status" id="status"></p>
+
+<iframe id="map"></iframe>
+
+</div>
+
+<div class="card">
+
+<h2>Project Details</h2>
+
+<table>
+
+<tr>
+
+<th>Component</th>
+
+<th>Description</th>
+
+</tr>
+
+<tr>
+
+<td>ESP32</td>
+
+<td>Main Controller</td>
+
+</tr>
+
+<tr>
+
+<td>GPS Module</td>
+
+<td>Live Location Tracking</td>
+
+</tr>
+
+<tr>
+
+<td>Ultrasonic Sensor</td>
+
+<td>Obstacle Detection</td>
+
+</tr>
+
+<tr>
+
+<td>Buzzer</td>
+
+<td>Audio Alert</td>
+
+</tr>
+
+<tr>
+
+
+</tr>
+
+<tr>
+
+
+
+
+
+</tr>
+
+<tr>
+
+<td>WiFi</td>
+
+<td>Live Dashboard</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Smart Blind Stick Dashboard
+
+<br><br>
+
+Designed using HTML CSS JavaScript
+
+</div>
+
+<script>
+
+function getLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(showPosition,error);
+
+}else{
+
+document.getElementById("status").innerHTML="GPS Not Supported";
+
+}
+
+}
+
+function showPosition(position){
+
+var lat=position.coords.latitude;
+
+var lon=position.coords.longitude;
+
+document.getElementById("lat").innerHTML=lat;
+
+document.getElementById("lon").innerHTML=lon;
+
+var link="https://maps.google.com/?q="+lat+","+lon;
+
+document.getElementById("mapLink").href=link;
+
+document.getElementById("map").src="https://maps.google.com/maps?q="+lat+","+lon+"&z=17&output=embed";
+
+document.getElementById("status").innerHTML="Live Location Loaded Successfully";
+
+}
+
+function error(){
+
+document.getElementById("status").innerHTML="Unable to Access GPS";
+
+}
+
+getLocation();
+
+</script>
+
+</body>
+</html>
